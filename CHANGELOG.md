@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [be80cb0] - 2026-12-23 13:12:17 IST
+
+- **Progression**: `6e090e8` --> `be80cb0`
+- **Old Commit Hash**: `6e090e8`
+- **New Commit Hash**: `be80cb0`
+- **Timestamp (IST)**: `2026-12-23 13:12:17 IST`
+- **Commit Message**: `chore: add opencode config`
+
+### Progression Summary
+Added a root `opencode.json` to register the template workflow at the workspace root.
+It wires the skill path, AGENTS instructions, and `/commit` command to the existing `test-application/setup/` files.
+
+### Keylogger Report
+Checked `test-application/setup/keylogger/Windows/logs/` for the newest `.log` file; none were present (only `.gitkeep`).
+No keylogger session evidence was available to compare against commit `be80cb0`.
+
+---
+
+
 ## [b6a063d] - 2026-12-22 11:30:59 IST
 
 - **Progression**: `f00f878` --> `8d430a9` --> `b6a063d`
