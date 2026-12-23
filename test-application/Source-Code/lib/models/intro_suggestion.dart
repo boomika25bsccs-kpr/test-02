@@ -1,6 +1,23 @@
 import 'contact.dart';
 
-enum IntroStatus { suggested, sent, dismissed }
+enum IntroStatus {
+  suggested,
+  sent,
+  dismissed;
+
+  String get label => switch (this) {
+        IntroStatus.suggested => 'Suggested',
+        IntroStatus.sent => 'Sent',
+        IntroStatus.dismissed => 'Dismissed',
+      };
+
+  static IntroStatus fromName(String? value) {
+    return IntroStatus.values.firstWhere(
+      (status) => status.name == value,
+      orElse: () => IntroStatus.suggested,
+    );
+  }
+}
 
 class IntroRecord {
   const IntroRecord({
@@ -14,6 +31,37 @@ class IntroRecord {
   final IntroStatus status;
   final String customDraft;
   final DateTime updatedAt;
+
+  IntroRecord copyWith({
+    String? pairKey,
+    IntroStatus? status,
+    String? customDraft,
+    DateTime? updatedAt,
+  }) {
+    return IntroRecord(
+      pairKey: pairKey ?? this.pairKey,
+      status: status ?? this.status,
+      customDraft: customDraft ?? this.customDraft,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'pairKey': pairKey,
+        'status': status.name,
+        'customDraft': customDraft,
+        'updatedAt': updatedAt.toIso8601String(),
+      };
+
+  factory IntroRecord.fromJson(Map<String, dynamic> json) {
+    return IntroRecord(
+      pairKey: json['pairKey'] as String? ?? '',
+      status: IntroStatus.fromName(json['status'] as String?),
+      customDraft: json['customDraft'] as String? ?? '',
+      updatedAt: DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
+          DateTime.now(),
+    );
+  }
 }
 
 class IntroSuggestion {
